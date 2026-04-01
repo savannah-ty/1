@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>表情包消消乐</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 游戏画布 -->
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <!-- 游戏界面元素 -->
+        <div id="gameUI">
+            <div class="ui-top">
+                <!-- 分数显示 -->
+                <div id="scoreBoard">
+                    <div class="score-item">
+                        <span class="label">分数:</span>
+                        <span id="score" class="value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">关卡:</span>
+                        <span id="level" class="value">1</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">时间:</span>
+                        <span id="time" class="value">60</span>
+                    </div>
+                </div>
+                
+                <!-- 游戏控制按钮 -->
+                <div id="gameControls">
+                    <button id="startButton" class="control-button">开始游戏</button>
+                    <button id="pauseButton" class="control-button" disabled>暂停</button>
+                    <button id="restartButton" class="control-button" disabled>重新开始</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 游戏开始界面 -->
+        <div id="startScreen" class="screen">
+            <h1>表情包消消乐</h1>
+            <p class="game-description">交换相邻的表情包，形成3个或更多相同表情包的连接进行消除，获得分数！</p>
+            <button id="startGameButton" class="main-button">开始游戏</button>
+            <button id="rulesButton" class="main-button">游戏规则</button>
+        </div>
+        
+        <!-- 游戏规则界面 -->
+        <div id="rulesScreen" class="screen" style="display: none;">
+            <h1>游戏规则</h1>
+            <ul class="rules-list">
+                <li>点击两个相邻的表情包进行交换</li>
+                <li>交换后如果形成3个或更多相同表情包的连接，它们会被消除并得分</li>
+                <li>每关有时间限制</li>
+                <li>达到目标分数即可通关</li>
+                <li>难度会随着关卡增加而提高</li>
+            </ul>
+            <button id="backToStartButton" class="main-button">返回</button>
+        </div>
+        
+        <!-- 游戏结束界面 -->
+        <div id="gameOverScreen" class="screen" style="display: none;">
+            <h1>游戏结束</h1>
+            <p id="finalScore">最终分数: 0</p>
+            <p id="finalLevel">最高关卡: 1</p>
+            <button id="playAgainButton" class="main-button">再玩一次</button>
+            <button id="backToMenuButton" class="main-button">返回菜单</button>
+        </div>
+        
+        <!-- 游戏暂停界面 -->
+        <div id="pauseScreen" class="screen" style="display: none;">
+            <h1>游戏暂停</h1>
+            <button id="resumeButton" class="main-button">继续游戏</button>
+            <button id="quitButton" class="main-button">退出游戏</button>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
